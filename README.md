@@ -25,10 +25,12 @@ this order:
 3. cleaned_county_data.csv
    - This is a .csv file where we stored the compiled and cleaned data from the previous step!
 4. 02_DiabetesAnalysis.R
-   - This is an Rscript file containing the code visualizing the correlation between diabetes and income, our first analysis!
-5. 11_Visualizations.Rmd
-   - This is an RMarkdown file containing the code for two analyses: the diabetes from the previous step and our second analysis
-     (depression correlation!)
+   - This is an Rscript file containing the code visualizing and analyzing the correlation between diabetes and income, our first analysis!
+5. 03_DepressionAnalysis.R
+   - This is an Rscript file containing the code visualizing and analyzing the correlation between depression and income, our second
+     analysis!
+#. 11_Visualizations.Rmd
+   - This is an RMarkdown file containing the code for each analysis!
 
 The folder ‘107 Final Project’ also contains the Halfway report for this project:
 

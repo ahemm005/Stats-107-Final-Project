@@ -1,0 +1,84 @@
+# Run this code in R!
+```{r setup, include=FALSE}
+# ==========================================
+# 03_DepressionAnalysis.R
+# Analysis of Median Household Income vs. Depression Prevalence
+# ==========================================
+
+# 1. Load required libraries
+library(tidyverse)
+library(ggplot2)
+
+# 2. Load the clean dataset from 01_DataCleaning.R
+new_data <- read.csv("cleaned_county_data.csv")
+
+# 3. Filter dataset for specific disease (Depression)
+depression_data <- new_data %>% 
+  filter(MeasureId == "DEPRESSION")
+
+view(depression_data)
+
+# 4. Summary statistics for key variables
+summary(depression_data$Median_Household_Income)
+summary(depression_data$Data_Value)
+# Median_Household_income is $64,266 for all counties with diabetes prevelance
+# Data_Value represents the percentage of adults in the counties diagnosed with that disease
+# which is about 24% on average  
+
+# Standard deviations
+sd(depression_data$Median_Household_Income, na.rm = TRUE)
+sd(depression_data$Data_Value, na.rm = TRUE)
+
+# 5. Regression model
+depression_data$Median_Household_Income = as.numeric(depression_data$Median_Household_Income)
+
+reg_model_dep <- lm(
+  Data_Value ~ Median_Household_Income +
+    I(Median_Household_Income^2),
+  data = depression_data
+  )
+summary(reg_model_dep)
+par(mfrow = c(2, 2)) #checking if regression model is valid using the 4 diagnostic plots
+plot(reg_model_dep)
+# Analysis of the 4 plots:  1: residuals (errors) are around 0 for the depression values, 2: the errors are normal (follow the line), 3: some heteroscedasticity detected..., 4: Outliers have low leverage (less than 0.1)
+# Conclusion: Displaying a quadratic relationship for the relationship b/t depression and
+# household income makes sense
+
+
+# 6. Initial regression plot
+ggplot(depression_data, aes(x = Median_Household_Income, y = Data_Value)) +
+  geom_point(alpha = 0.3, color = "forestgreen") +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  labs(
+    title = "County Median Household Income vs. Depression Prevalence",
+    subtitle = "CDC Health & Census Income Data",
+    x = "Median Household Income ($)",
+    y = "Depression Prevalence (%)"
+  )
+# This regression plot shows simplified code of the finalized visualization used in our report! 
+
+#7. Final Depression regression plot w/ Visualization Sync
+
+depression_plot <- new_data %>% 
+  mutate(Median_Household_Income = as.numeric(as.character(Median_Household_Income))) %>%
+  filter(MeasureId == "DEPRESSION") %>% 
+  ggplot(aes(x = Median_Household_Income, y = Data_Value)) + 
+  geom_point(alpha = 0.5, color = "darkorchid") + 
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x + I(x^2),
+    color = "darkred",
+    se = TRUE
+  ) +
+  theme_minimal() + 
+  labs( 
+    title = "Depression Prevalence vs. Median Household Income", 
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)", 
+    y = "Depression Prevalence (%)" 
+  )
+
+print(depression_plot)
+
+##7 is our finalized plot for depression/income used in our report. It is interchangeable with the plot in section #6 of Depression Analysis.
+```

@@ -29,7 +29,7 @@ this order:
 5. 03_DepressionAnalysis.R
    - This is an Rscript file containing the code visualizing and analyzing the correlation between depression and income, our second
      analysis!
-#. 11_Visualizations.Rmd
+6. 11_Visualizations.Rmd
    - This is an RMarkdown file containing the code for each analysis!
 
 The folder ‘107 Final Project’ also contains the Halfway report for this project:

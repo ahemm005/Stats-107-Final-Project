@@ -21,7 +21,7 @@ view(depression_data)
 # 4. Summary statistics for key variables
 summary(depression_data$Median_Household_Income)
 summary(depression_data$Data_Value)
-# Median_Household_income is $64,266 for all counties with diabetes prevelance
+# Median_Household_income is $64,266 for all counties with depression prevalance
 # Data_Value represents the percentage of adults in the counties diagnosed with that disease
 # which is about 24% on average  
 

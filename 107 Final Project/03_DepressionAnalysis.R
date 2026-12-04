@@ -1,5 +1,11 @@
-# Run this code in R!
-{r setup, include=FALSE}
+---
+title: "03_DepressionAnalysis"
+author: "Andrea L Ayala"
+date: "2026-11-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
 # ==========================================
 # 03_DepressionAnalysis.R
 # Analysis of Median Household Income vs. Depression Prevalence
@@ -19,22 +25,28 @@ depression_data <- new_data %>%
 view(depression_data)
 
 # 4. Summary statistics for key variables
-summary(depression_data$Median_Household_Income)
+
 summary(depression_data$Data_Value)
-# Median_Household_income is $64,266 for all counties with depression prevalance
 # Data_Value represents the percentage of adults in the counties diagnosed with that disease
-# which is about 24% on average  
+# which is about 24% on average
+
+summary(depression_data$Median_Household_Income)
+# Median_Household_income is $64,266 for all counties with depression prevalence which is the
+#same across all health outcomes due to same counties
+
+# Filter for counties with above average prevalence
+depression_data$aboveavg <- ifelse (depression_data$Data_Value > 27.26, TRUE, FALSE)
+mean(depression_data$Median_Household_Income[depression_data$aboveavg == TRUE], na.rm = TRUE)
+# The average household income for households with above average depression prevalence is
+# $58,702.34.
+
 
 # Standard deviations
-sd(depression_data$Median_Household_Income, na.rm = TRUE)
+sd(depression_data$Median_Household_Income[depression_data$aboveavg == TRUE], na.rm = TRUE)
 sd(depression_data$Data_Value, na.rm = TRUE)
 
 # 5. Regression model
 depression_data$Median_Household_Income = as.numeric(depression_data$Median_Household_Income)
-
-summary(lm(log(Data_Value) ~ Median_Household_Income, data = depression_data)) #log-lin highest r^2
-
-summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = depression_data))
 
 reg_model_dep <- lm(
   Data_Value ~ Median_Household_Income +
@@ -42,7 +54,6 @@ reg_model_dep <- lm(
   data = depression_data
   )
 summary(reg_model_dep)
-#Check all regression models to see which one has highest r^2, it's the quadratic
 par(mfrow = c(2, 2)) #checking if regression model is valid using the 4 diagnostic plots
 plot(reg_model_dep)
 # Analysis of the 4 plots:  1: residuals (errors) are around 0 for the depression values, 2: the errors are normal (follow the line), 3: some heteroscedasticity detected..., 4: Outliers have low leverage (less than 0.1)
@@ -84,6 +95,4 @@ depression_plot <- new_data %>%
   )
 
 print(depression_plot)
-
-##7 is our finalized plot for depression/income used in our report. It is interchangeable with the plot in section #6 of Depression Analysis.
-
+```

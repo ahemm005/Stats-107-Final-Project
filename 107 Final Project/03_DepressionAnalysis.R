@@ -1,5 +1,5 @@
 # Run this code in R!
-```{r setup, include=FALSE}
+{r setup, include=FALSE}
 # ==========================================
 # 03_DepressionAnalysis.R
 # Analysis of Median Household Income vs. Depression Prevalence
@@ -86,4 +86,4 @@ depression_plot <- new_data %>%
 print(depression_plot)
 
 ##7 is our finalized plot for depression/income used in our report. It is interchangeable with the plot in section #6 of Depression Analysis.
-```
+

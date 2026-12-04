@@ -1,10 +1,14 @@
 ## Add all libraries that we need to run code
 
-packages = installed.packages(c("tidyverse"))
-library(tidyverse)
-
-packages = installed.packages(c("dplyr"))
-library(dplyr)
-
-packages = installed.packages(c("ggplot2"))
-library(ggplot2)
+if (!require(tidyverse)) {       
+  install.packages("tidyverse") 
+  library(tidyverse)            
+}
+if (!require(magrittr)) {       
+  install.packages("dplr") 
+  library(dplr)          
+}
+if (!require(magrittr)) {       
+  install.packages("ggplot2") 
+  library(ggplot2)          
+}

@@ -22,10 +22,6 @@ summary(obesity_data$Data_Value)
 # Data_Value reprsents the percentage of adults in the county diagnosed with that disease (obesity)
 # Percentage of Diabetes Prevelance range from 19.2% to 53%, with an average of 37.81%
 
-# Standard deviations
-sd(diabetes_data$Median_Household_Income, na.rm = TRUE)
-sd(diabetes_data$Data_Value, na.rm = TRUE)
-
 # 5. Regression models
 summary(lm(Data_Value ~ Median_Household_Income, data = obesity_data))
 summary(lm(Data_Value ~ log(Median_Household_Income), data = obesity_data)) #*** most significant
@@ -49,6 +45,11 @@ geom_point(alpha = 0.3, color = "lightsteelblue4") +
 obesity_data$aboveavg = ifelse(obesity_data$Data_Value > 37.81, TRUE, FALSE)
 mean(obesity_data$Median_Household_Income[obesity_data$aboveavg ==TRUE], na.rm = TRUE)
 #mean household income of counties with above avg prevalence is $59468.82
+
+# Standard deviations
+sd(obesity_data$Median_Household_Income[obesity_data$aboveavg == TRUE], na.rm = TRUE)
+sd(obesity_data$Data_Value, na.rm = TRUE)
+
 
 # 8. Correlation between diabetes and obesity
 summary(lm(diabetes_data$Data_Value ~ diabetes_data$Median_Household_Income + obesity_data$Data_Value))

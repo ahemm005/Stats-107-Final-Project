@@ -24,10 +24,6 @@ summary(diabetes_data$Data_Value)
 # Data_Value reprsents the percentage of adults in the county diagnosed with that disease
 # Percentage of Diabetes Prevelance range from 4.90% to 25.50%, avg 12.41%
 
-# Standard deviations
-sd(diabetes_data$Median_Household_Income, na.rm = TRUE)
-sd(diabetes_data$Data_Value, na.rm = TRUE)
-
 # 5. Regression model
 diabetes_data$Median_Household_Income = as.numeric(diabetes_data$Median_Household_Income)
 
@@ -63,3 +59,7 @@ ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
 diabetes_data$aboveavg = ifelse(diabetes_data$Data_Value > 12.41, TRUE, FALSE)
 mean(diabetes_data$Median_Household_Income[diabetes_data$aboveavg ==TRUE], na.rm = TRUE)
 #mean household income of counties with above avg prevalence is $57,274.96
+
+# Standard Deviations
+sd(diabetes_data$Median_Household_Income[diabetes_data$aboveavg == TRUE], na.rm = TRUE)
+sd(diabetes_data$Data_Value, na.rm = TRUE)

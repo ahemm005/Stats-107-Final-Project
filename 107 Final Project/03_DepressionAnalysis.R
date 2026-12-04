@@ -1,10 +1,4 @@
----
-title: "03_DepressionAnalysis"
-author: "Andrea L Ayala"
-date: "2026-11-30"
-output: html_document
----
-
+# Run this code in R!
 ```{r setup, include=FALSE}
 # ==========================================
 # 03_DepressionAnalysis.R

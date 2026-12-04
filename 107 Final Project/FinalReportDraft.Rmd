@@ -170,8 +170,6 @@ diabetes_plot
   higher incomes, the decrease is slighter; the change becomes flatter.
 
 ```{r, echo=FALSE}
-packages = installed.packages(c("ggplot2"))
-library(ggplot2)
 depression_plot <- new_data %>% 
   mutate(Median_Household_Income = as.numeric(as.character(Median_Household_Income))) %>%
   filter(MeasureId == "DEPRESSION") %>% 

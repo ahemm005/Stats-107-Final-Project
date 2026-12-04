@@ -32,12 +32,17 @@ sd(depression_data$Data_Value, na.rm = TRUE)
 # 5. Regression model
 depression_data$Median_Household_Income = as.numeric(depression_data$Median_Household_Income)
 
+summary(lm(log(Data_Value) ~ Median_Household_Income, data = depression_data)) #log-lin highest r^2
+
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = depression_data))
+
 reg_model_dep <- lm(
   Data_Value ~ Median_Household_Income +
     I(Median_Household_Income^2),
   data = depression_data
   )
 summary(reg_model_dep)
+#Check all regression models to see which one has highest r^2, it's the quadratic
 par(mfrow = c(2, 2)) #checking if regression model is valid using the 4 diagnostic plots
 plot(reg_model_dep)
 # Analysis of the 4 plots:  1: residuals (errors) are around 0 for the depression values, 2: the errors are normal (follow the line), 3: some heteroscedasticity detected..., 4: Outliers have low leverage (less than 0.1)

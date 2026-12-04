@@ -36,6 +36,7 @@ par(mfrow = c(2, 2))
 plot(model)
 # Model not linear, check another regression
 
+summary(lm(Data_Value ~ log(Median_Household_Income), data = diabetes_data))
 model2 <- lm(
   Data_Value ~ Median_Household_Income +
     I(Median_Household_Income^2),
@@ -44,7 +45,7 @@ model2 <- lm(
 summary(model2)
 par(mfrow = c(2, 2))
 plot(model2)
-#Model shows a quadratic relationship!
+#Model shows more significance on a quadratic relationship
 
 
 # 6. Scatter plot with a regression trendline

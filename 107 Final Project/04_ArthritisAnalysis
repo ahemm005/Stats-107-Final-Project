@@ -1,0 +1,69 @@
+# Run this code in R!
+```{r setup, include=FALSE}
+# ==========================================
+# 04_ArthritisAnalysis.R
+# Analysis of Median Household Income vs. Arthritis Prevalence
+# ==========================================
+
+# 1. Load required libraries
+library(tidyverse)
+library(ggplot2)
+
+# 2. Load the clean dataset from 01_DataCleaning.R
+new_data <- read.csv("cleaned_county_data.csv")
+
+# 3. Filter dataset for specific disease (Arthritis)
+arthritis_data <- new_data %>% 
+  filter(MeasureId == "ARTHRITIS")
+
+view(arthritis_data)
+
+# 4. Summary statistics for key variables
+
+summary(arthritis_data$Data_Value)
+# Data_Value represents the percentage of adults in the counties diagnosed with that disease
+# which is about 27% on average
+
+summary(arthritis_data$Median_Household_Income)
+# Median_Household_income is $64,266 for all counties with arthritis prevalence which is the same
+# across all health outcomes due to same counties
+
+# Filter for counties with above average prevalence
+arthritis_data$aboveavg <- ifelse (arthritis_data$Data_Value > 27.26, TRUE, FALSE)
+mean(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na.rm = TRUE)
+# The average household income for households with above average arthritis prevalence is
+# $60,507.18.
+
+# Standard deviations
+sd(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na.rm = TRUE)
+sd(arthritis_data$Data_Value, na.rm = TRUE)
+
+# 5. Regression model
+arthritis_data$Median_Household_Income = as.numeric(arthritis_data$Median_Household_Income)
+
+reg_model_art <- lm(
+  Data_Value ~ Median_Household_Income +
+    I(Median_Household_Income^2),
+  data = arthritis_data
+  )
+summary(reg_model_art)
+par(mfrow = c(2, 2)) #checking if regression model is valid using the 4 diagnostic plots
+plot(reg_model_art)
+# Analysis of the 4 plots:  1: , 2: , 3: , 4: 
+# Conclusion: Displaying a quadratic relationship for the relationship b/t arthritis and
+# household income makes sense
+
+
+# 6. Regression plot
+ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +
+  geom_point(alpha = 0.3, color = "darkblue") +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  labs(
+    title = "County Median Household Income vs. Arthritis Prevalence",
+    subtitle = "CDC Health & Census Income Data",
+    x = "Median Household Income ($)",
+    y = "Arthritis Prevalence (%)"
+  )
+
+
+```

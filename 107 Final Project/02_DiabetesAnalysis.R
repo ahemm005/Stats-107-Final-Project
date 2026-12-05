@@ -33,12 +33,10 @@ plot(model)
 # Model not linear, check another regression
 
 summary(lm(Data_Value ~ log(Median_Household_Income), data = diabetes_data))
-model2 <- lm(
-  Data_Value ~ Median_Household_Income +
-    I(Median_Household_Income^2),
-  data = diabetes_data
-  )
-summary(model2)
+summary(glm(I(Data_Value/100) ~ Median_Household_Income, data = new_data, family = quasibinomial))
+# 1- (Residual deviance / null deviance)
+1 - (50352 / 50540) # only .0037, not significant enough
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = diabetes_data)) # **
 par(mfrow = c(2, 2))
 plot(model2)
 #Model shows more significance on a quadratic relationship

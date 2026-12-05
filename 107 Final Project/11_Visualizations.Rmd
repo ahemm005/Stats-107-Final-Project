@@ -9,12 +9,18 @@ date: "2026-11-06"
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
 
-packages = installed.packages(c("tidyverse"))
-library(tidyverse)
-packages = installed.packages(c("dplyr"))
-library(dplyr)
-packages = installed.packages(c("ggplot2"))
-library(ggplot2)
+if (!require(tidyverse)) {       
+  install.packages("tidyverse") 
+  library(tidyverse)            
+}
+if (!require(magrittr)) {       
+  install.packages("dplr") 
+  library(dplr)          
+}
+if (!require(magrittr)) {       
+  install.packages("ggplot2") 
+  library(ggplot2)          
+}
 ```
 
 ## Diabetes visualizations
@@ -62,7 +68,7 @@ ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
 
 ```
 
-## Preliminary visualizations for Depression data
+## Visualizations for Depression data
 
 - #1 Since we found our diabetes data to be quadratic, we assumed that our depression data would be quadratic aswell. We made a graph with this assumption in mind. We made a new set comparing Measure Id's of Depression in comparison to median household income. Our observations of quadratic relationship held true, no other regression models needed.
 
@@ -89,6 +95,38 @@ depression_plot <- new_data %>%
 
 print(depression_plot)
 
+```
+
+## Visualizations for Arthritis
+```{r}
+new_data <- read.csv("cleaned_county_data.csv")
+arthritis_data <- new_data %>% 
+  filter(MeasureId == "ARTHRITIS")
+ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +
+  geom_point(alpha = 0.3, color = "darkblue") +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  labs(
+    title = "County Median Household Income vs. Arthritis Prevalence",
+    subtitle = "CDC Health & Census Income Data",
+    x = "Median Household Income ($)",
+    y = "Arthritis Prevalence (%)"
+  )
+```
+
+## Visualizations for Obesity
+```{r}
+new_data <- read.csv("cleaned_county_data.csv")
+obesity_data <- new_data %>% 
+  filter(MeasureId == "OBESITY")
+ggplot(obesity_data, aes(x = Median_Household_Income, y = Data_Value)) +
+geom_point(alpha = 0.3, color = "lightsteelblue4") +
+  geom_smooth(method = "lm", formula = y ~ log(x), color = "hotpink3", se = TRUE) +
+  labs(
+    title = "County Median Household Income vs. Obesity Prevalence",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Obesity Prevalence (%)"
+  )
 ```
 
 We have all the data cleaned, processed, and visualized. Now we can analyze our results and make sense of what they mean. 

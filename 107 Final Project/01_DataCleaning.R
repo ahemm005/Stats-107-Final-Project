@@ -1,6 +1,6 @@
 ## Call, Merge, and Clean Data
 
-mhi = read.csv("ACSDT5Y2023.B19013-Data.csv") 
+mhi = read.csv("../ACSDT5Y2023.B19013-Data.csv") 
 ## median household income by county data
 mhi = mhi[-1, ]
 #Remove sentences in raw data
@@ -11,7 +11,7 @@ mhi <- mhi %>%
   )
 ## rename columns in raw data set for better readability
 
-dp = read.csv("PLACES__Local_Data_for_Better_Health,_County_Data,_2025_release_20261102.csv",
+dp = read.csv("../PLACES__Local_Data_for_Better_Health,_County_Data,_2025_release_20261102.csv",
               stringsAsFactors = FALSE,
               colClasses = c(LocationID = "character"))
 

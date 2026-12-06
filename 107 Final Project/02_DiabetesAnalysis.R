@@ -33,19 +33,15 @@ plot(model)
 # Model not linear, check another regression
 
 summary(lm(Data_Value ~ log(Median_Household_Income), data = diabetes_data))
-summary(glm(I(Data_Value/100) ~ Median_Household_Income, data = new_data, family = quasibinomial))
-# 1- (Residual deviance / null deviance)
-1 - (50352 / 50540) # only .0037, not significant enough
-summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = diabetes_data)) # **
-par(mfrow = c(2, 2))
-plot(model2)
-#Model shows more significance on a quadratic relationship
+summary(lm(Data_Value ~ I(1/(Median_Household_Income)), data = diabetes_data)) # Best Relation & R^2***
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = diabetes_data))
+#Inverse regression plot proves to have the best relationship
 
 
 # 6. Scatter plot with a regression trendline
 ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
   geom_point(alpha = 0.3, color = "steelblue") +
-  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  geom_smooth(method = "lm", formula = y ~ I(1/x), color = "darkred", se = TRUE) +
   labs(
     title = "County Median Household Income vs. Diabetes Prevalence",
     subtitle = "CDC PLACES & US Census ACS Data",

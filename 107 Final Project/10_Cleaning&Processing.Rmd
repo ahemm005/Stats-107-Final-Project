@@ -28,8 +28,9 @@ library(ggplot2)
 ```{r}
 #1
 mhi = read.csv("../ACSDT5Y2023.B19013-Data.csv")
-dp = read.csv("../PLACES__Local_Data_for_Better_Health,_County_Data,_2025_release_20261102.csv")
-
+dp = read.csv("../PLACES__Local_Data_for_Better_Health,_County_Data,_2025_release_20261102.csv",
+              stringsAsFactors = FALSE,
+              colClasses = c(LocationID = "character"))
 #2
 mhi <- mhi %>%
   rename(
@@ -39,13 +40,22 @@ mhi <- mhi %>%
 mhi$FIPS = substr(mhi$GEO_ID, nchar(mhi$GEO_ID) - 4 ,nchar(mhi$GEO_ID))
 
 #3
-dp$FIPS = as.numeric(dp$LocationID)
+dp$FIPS = str_pad(dp$LocationID, width = 5, side = "left", pad = "0")
 
 #4
 comp_data = merge(mhi, dp, by = "FIPS")
 comp_data$Median_Household_Income <- as.numeric(comp_data$Median_Household_Income)
-comp_data$TotalPopulation <- as.numeric(comp_data$TotalPopulation)
+comp_data$TotalPopulation <- as.numeric(gsub(",", "", comp_data$TotalPopulation))
 comp_data = comp_data %>%
+  mutate(
+    state_fips = substr(FIPS, 1, 2),
+    Region = case_when (
+      state_fips %in% c("09", "23", "25", "33", "34", "36", "42", "44", "50") ~ "Northeast", 
+      state_fips %in% c("17", "18", "19", "20", "26", "27", "29", "31", "38", "39", "46", "55") ~ "Midwest", 
+      state_fips %in% c("01", "05", "10", "11", "12", "13", "21", "22", "24", "28", "37", "40", "45", "47", "48", "51", "54") ~ "South", 
+      state_fips %in% c("02", "04", "06", "08", "15", "16", "30", "32", "35", "41", "49", "53", "56") ~ "West"
+    )
+  ) %>%
   select(
     FIPS,
     NAME,
@@ -54,7 +64,8 @@ comp_data = comp_data %>%
     Measure,
     MeasureId,
     Data_Value,
-    TotalPopulation
+    TotalPopulation,
+    Region
   )
 
 #5
@@ -64,7 +75,7 @@ write.csv(comp_data, "cleaned_county_data.csv", row.names = FALSE)
 ## Processing and brief analysis of data
 
 - #1 Give the new cleaned csv data a new name, easier to remember. 
-- #2 Make a set dataset focusing on our first topic of interest, diabetes.
+- #2 Make a set dataset focusing on whatever the topic of interest is. In this example, diabetes.
 
 ```{r}
 #1

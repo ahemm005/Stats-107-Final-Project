@@ -42,6 +42,9 @@ sd(depression_data$Data_Value, na.rm = TRUE)
 # 5. Regression model
 depression_data$Median_Household_Income = as.numeric(depression_data$Median_Household_Income)
 
+summary(lm(Data_value ~ Median_Household_Income, data = depression_data))
+summary(lm(Data_value ~ log(Median_Household_Income), data = depression_data))
+summary(lm(Data_value ~ I(Median_Household_Income^2), data = depression_data)) # highest R^2 and best CI
 reg_model_dep <- lm(
   Data_Value ~ Median_Household_Income +
     I(Median_Household_Income^2),
@@ -58,7 +61,7 @@ plot(reg_model_dep)
 # 6. Initial regression plot
 ggplot(depression_data, aes(x = Median_Household_Income, y = Data_Value)) +
   geom_point(alpha = 0.3, color = "forestgreen") +
-  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  geom_smooth(method = "lm", formula = y ~ I(x^2), color = "darkred", se = TRUE) +
   labs(
     title = "County Median Household Income vs. Depression Prevalence",
     subtitle = "CDC Health & Census Income Data",
@@ -76,7 +79,7 @@ depression_plot <- new_data %>%
   geom_point(alpha = 0.5, color = "darkorchid") + 
   geom_smooth(
     method = "lm",
-    formula = y ~ x + I(x^2),
+    formula = y ~ I(x^2),
     color = "darkred",
     se = TRUE
   ) +

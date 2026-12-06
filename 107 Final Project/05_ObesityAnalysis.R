@@ -24,6 +24,7 @@ summary(obesity_data$Data_Value)
 
 # 5. Regression models
 summary(lm(Data_Value ~ Median_Household_Income, data = obesity_data))
+summary(lm(Data_Value ~ I(1/Median_Household_Income), data = obesity_data))
 summary(lm(Data_Value ~ log(Median_Household_Income), data = obesity_data)) #*** most significant
 summary(lm(log(Data_Value) ~ Median_Household_Income, data = obesity_data))
 summary(lm(log(Data_Value) ~ log(Median_Household_Income), data = obesity_data))

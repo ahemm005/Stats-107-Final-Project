@@ -26,20 +26,19 @@ summary(diabetes_data$Data_Value)
 
 # 5. Regression model
 diabetes_data$Median_Household_Income = as.numeric(diabetes_data$Median_Household_Income)
-model <- lm(Data_Value ~ Median_Household_Income, data = diabetes_data)
-par(mfrow = c(2, 2))
-plot(model)
-# Model not linear, check another regression
 
-
+summary(lm(Data_Value ~ Median_Household_Income, data = diabetes_data))
+summary(lm(Data_Value ~ I(1/Median_Household_Income), data = diabetes_data)) # Highest R^2
 summary(lm(Data_Value ~ log(Median_Household_Income), data = diabetes_data))
-#Model shows more significance on a quadratic relationship
-
+summary(lm(log(Data_Value) ~ log(Median_Household_Income), data = diabetes_data))
+summary(lm(log(Data_Value) ~ Median_Household_Income, data = diabetes_data))
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = diabetes_data))
+#Inverse regression shows best relationship
 
 # 6. Scatter plot with a regression trendline
 ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
   geom_point(alpha = 0.3, color = "steelblue") +
-  geom_smooth(method = "lm", formula = y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  geom_smooth(method = "lm", formula = y ~ I(1/x), color = "darkred", se = TRUE) +
   labs(
     title = "County Median Household Income vs. Diabetes Prevalence",
     subtitle = "CDC PLACES & US Census ACS Data",

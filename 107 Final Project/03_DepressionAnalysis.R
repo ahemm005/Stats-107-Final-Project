@@ -54,6 +54,14 @@ plot(reg_model_dep)
 # Conclusion: Displaying a quadratic relationship for the relationship b/t depression and
 # household income makes sense
 
+# Check other regression models
+summary(lm(Data_Value ~ Median_Household_Income, data = depression_data))
+summary(lm(Data_Value ~ log(Median_Household_Income), data = depression_data))
+summary(lm(log(Data_Value) ~ Median_Household_Income, data = depression_data))
+summary(lm(log(Data_Value) ~ log(Median_Household_Income), data = depression_data))
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = depression_data)) # most significant
+#quadratic regression model is the most significant
+
 
 # 6. Initial regression plot
 ggplot(depression_data, aes(x = Median_Household_Income, y = Data_Value)) +

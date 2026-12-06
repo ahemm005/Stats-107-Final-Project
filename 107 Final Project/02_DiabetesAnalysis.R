@@ -29,10 +29,10 @@ diabetes_data$Median_Household_Income = as.numeric(diabetes_data$Median_Househol
 model <- lm(Data_Value ~ Median_Household_Income, data = diabetes_data)
 par(mfrow = c(2, 2))
 plot(model)
+# Model not linear, check another regression
+
 
 summary(lm(Data_Value ~ log(Median_Household_Income), data = diabetes_data))
-summary(glm(I(Data_Value/100) ~ Median_Household_Income, data = new_data, family = quasibinomial))
-# Model not linear, check another regression
 #Model shows more significance on a quadratic relationship
 
 

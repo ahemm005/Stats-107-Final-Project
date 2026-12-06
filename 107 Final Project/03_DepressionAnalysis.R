@@ -97,4 +97,13 @@ depression_plot <- new_data %>%
   )
 
 print(depression_plot)
+
+# 8. Correlation between arthritis and depression
+summary(lm(depression_data$Data_Value ~ depression_data$Median_Household_Income + arthritis_data$Data_Value))
+#increases r^2 by 11% to add arthritis; causal effect not studied, but both health statuses seem to have a correlation!
+summary(lm(arthritis_data$Data_Value ~ depression_data$Data_Value))
+#16% r^2 for both
+plot(depression_data$Data_Value ~ arthritis_data$Data_Value, main = "Depression v Arthritis prevalence", xlab = "Arthritis Prevalence (%)", ylab = "Depression Prevalence (%)")
+#positive correlation shown!
+
 ```

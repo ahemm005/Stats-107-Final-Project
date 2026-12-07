@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+# Run this code in R!
+>>>>>>> 44cc7d3 (added region summary + plots, cleaned script)
 # ==========================================
 # 04_ArthritisAnalysis.R
 # Analysis of Median Household Income vs. Arthritis Prevalence
@@ -63,5 +67,29 @@ ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +
     y = "Arthritis Prevalence (%)"
   )
 
+#7. Arthritis Per region
 
-```
+arthritis_region_summary <- arthritis_data %>%
+  group_by(Region) %>%
+  summarise(
+    number_of_counties = n(),
+    mean_arthritis = mean(Data_Value, na.rm = TRUE),
+    median_arthritis = median(Data_Value, na.rm = TRUE),
+    mean_income = mean(Median_Household_Income, na.rm = TRUE),
+    median_income = median(Median_Household_Income, na.rm = TRUE)
+  )
+arthritis_region_summary
+
+# Highest median arthritis prevalence: South (lowest median income)
+# Lowest median arthritis prevalence: West (2nd highest median income)
+
+ggplot(arthritis_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Arthritis Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Depression Prevalence (%)"
+  )

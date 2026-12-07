@@ -1,7 +1,5 @@
-<<<<<<< HEAD
-=======
+
 # Run this code in R!
->>>>>>> 44cc7d3 (added region summary + plots, cleaned script)
 # ==========================================
 # 04_ArthritisAnalysis.R
 # Analysis of Median Household Income vs. Arthritis Prevalence
@@ -91,5 +89,5 @@ ggplot(arthritis_data, aes( x = Median_Household_Income, y = Data_Value, color =
     title = "Median Household Income vs. Arthritis Prevalence by Census Region",
     subtitle = "CDC PLACES & US Census ACS Data",
     x = "Median Household Income ($)",
-    y = "Depression Prevalence (%)"
+    y = "Arthritis Prevalence (%)"
   )

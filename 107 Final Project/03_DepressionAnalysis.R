@@ -40,9 +40,9 @@ sd(depression_data$Data_Value, na.rm = TRUE)
 # 5. Regression model
 depression_data$Median_Household_Income = as.numeric(depression_data$Median_Household_Income)
 
-summary(lm(Data_value ~ Median_Household_Income, data = depression_data))
-summary(lm(Data_value ~ log(Median_Household_Income), data = depression_data))
-summary(lm(Data_value ~ I(Median_Household_Income^2), data = depression_data)) # highest R^2 and best CI
+summary(lm(Data_Value ~ Median_Household_Income, data = depression_data))
+summary(lm(Data_Value ~ log(Median_Household_Income), data = depression_data))
+summary(lm(Data_Value ~ I(Median_Household_Income^2), data = depression_data)) # highest R^2 and best CI
 reg_model_dep <- lm(
   Data_Value ~ Median_Household_Income +
     I(Median_Household_Income^2),
@@ -107,4 +107,28 @@ summary(lm(arthritis_data$Data_Value ~ depression_data$Data_Value))
 plot(depression_data$Data_Value ~ arthritis_data$Data_Value, main = "Depression v Arthritis prevalence", xlab = "Arthritis Prevalence (%)", ylab = "Depression Prevalence (%)")
 #positive correlation shown!
 
-```
+#9. Depression Per region
+
+depression_region_summary <- depression_data %>%
+  group_by(Region) %>%
+  summarise(
+    number_of_counties = n(),
+    mean_diabetes = mean(Data_Value, na.rm = TRUE),
+    median_diabetes = median(Data_Value, na.rm = TRUE),
+    mean_income = mean(Median_Household_Income, na.rm = TRUE),
+    median_income = median(Median_Household_Income, na.rm = TRUE)
+  )
+depression_region_summary
+# Highest depression prevalence: South (lowest income)
+# Lowest depression prevalence: Northeast (highest income)
+
+ggplot(depression_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = " Median Household Income vs. Depression Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Depression Prevalence (%)"
+  )

@@ -60,8 +60,9 @@ summary(lm(Data_Value ~ Median_Household_Income, data = depression_data))
 summary(lm(Data_Value ~ log(Median_Household_Income), data = depression_data))
 summary(lm(log(Data_Value) ~ Median_Household_Income, data = depression_data))
 summary(lm(log(Data_Value) ~ log(Median_Household_Income), data = depression_data))
-summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = depression_data)) # most significant
-#quadratic regression model is the most significant
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = depression_data))
+summary(lm(Data_Value ~ I(Median_Household_Income^2), data = depression_data)) # most significant
+#pure quadratic regression model is the most significant
 
 
 # 6. Initial regression plot

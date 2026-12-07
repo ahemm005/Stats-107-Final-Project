@@ -41,18 +41,13 @@ sd(arthritis_data$Data_Value, na.rm = TRUE)
 # 5. Regression model
 arthritis_data$Median_Household_Income = as.numeric(arthritis_data$Median_Household_Income)
 
-reg_model_art <- lm(
-  Data_Value ~ Median_Household_Income +
-    I(Median_Household_Income^2),
-  data = arthritis_data
-  )
-summary(reg_model_art)
-par(mfrow = c(2, 2)) #checking if regression model is valid using the 4 diagnostic plots
-plot(reg_model_art)
-# Analysis of the 4 plots:  1: , 2: , 3: , 4: 
-# Conclusion: Displaying a quadratic relationship for the relationship b/t arthritis and
-# household income makes sense
-
+summary(lm(Data_Value ~ Median_Household_Income, data = arthritis_data))
+summary(lm(Data_Value ~ log(Median_Household_Income), data = arthritis_data))
+summary(lm(log(Data_Value) ~ Median_Household_Income, data = arthritis_data))
+summary(lm(log(Data_Value) ~ log(Median_Household_Income), data = arthritis_data))
+summary(lm(Data_Value ~ Median_Household_Income + I(Median_Household_Income^2), data = arthritis_data)) # most significant
+summary(lm(Data_Value ~ I(Median_Household_Income^2), data = arthritis_data))
+summary(lm(Data_Value ~ I(1/Median_Household_Income), data = arthritis_data))
 
 # 6. Regression plot
 ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +

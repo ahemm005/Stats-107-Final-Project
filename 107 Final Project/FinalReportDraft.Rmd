@@ -28,7 +28,7 @@ if (!require(magrittr)) {
 }
 ```
 
-## Abstract:
+# Abstract:
 
 - TITLE: Investigating Possible Income-Dependence in Disease and Illness
 - This is an observational study using two publicly available data sets
@@ -41,29 +41,60 @@ if (!require(magrittr)) {
   correlated with income. That is, the data shows counties with higher
   median household incomes had less adverse health statuses across
   various types of health status and various income brackets. The report
-  will provide  analyses delving into income's relation to multiple diseases and provide visual maps which depict the correlation we
+  will provide analyses delving into income's relation to multiple
+  diseases and provide visual maps which depict the correlation we
   found.
 
-## Introduction:
-  
-  Through our analysis, our group intends to solve the question : Is there statistically sound proof that disease prevalence has correlation with median household income? Our hypothesis is that disease prevalence and median household income has a negative correlation, and if this turns out to be the case, what do the numbers represent? Can we predict this prevalence with these numbers, and as a result, can we provide numbers that assist with prevention? Our analysis and data could benefit those in lower income counties, so they know what they're more prone to and further prioritize health. Additionally, this could help politicians or those seeking to create better, safer, healthier communities to figure out where or how to start. Ultimately, the goal is to provide insight on what counties (based on income brackets) could use better, more accessible healthcare - or more options of such. Early pattern recognition and prevention are the first steps in creating a healthier country, where income doesn't determine quality of life.
+# Introduction:
+
+Through our analysis, our group intends to solve the question : Is there
+statistically sound proof that disease prevalence has correlation with
+median household income? Our hypothesis is that disease prevalence and
+median household income has a negative correlation, and if this turns
+out to be the case, what do the numbers represent? Can we predict this
+prevalence with these numbers, and as a result, can we provide numbers
+that assist with prevention? Our analysis and data could benefit those
+in lower income counties, so they know what they're more prone to and
+further prioritize health. Additionally, this could help politicians or
+those seeking to create better, safer, healthier communities to figure
+out where or how to start. Ultimately, the goal is to provide insight on
+what counties (based on income brackets) could use better, more
+accessible healthcare - or more options of such. Early pattern
+recognition and prevention are the first steps in creating a healthier
+country, where income doesn't determine quality of life.
 
 To realize these possible benefits, we are creating correlation maps
 using publicly available data on the incomes of household in the US and
 comparing these numbers to CDC estimates from 2025 for health status.
 
-## Executive Summary
+# Executive Summary
 
-  1.  Negative correlation exists between increasing income and disease
-      rate. This same result has become prevalent through our analysis of Diabetes, depression, arthritis, and obesity. This confirms our hypothesis of a negative relationship model, enforcing that higher income improves quality of health.
-  2.  Through a regression model for each disease, we see that Median
-      Household Income is constistent in being statistically significant, and that it
-      accurately explains astounding amounts of variation in disease prevalence. Proving that it can be used as an indicator of what to look for when analyzing prevention.
-  3.  Through linear, quadratic, and logarithmic regression we can see that most models
-      turn out to be quadratic or logarithmic. This is interesting, as this means that there different diseases act in different ways. For example, some diseases like obesity have a logarithmic model, representing that as income increases there is a constant decrease in disease prevalence. On the other hand, in cases like depression, the model is quadratic. This means that disease prevalence is decreasing up to a certain point, where the prevalence starts to increase again. This suggests that income can only be used a predictor for so much, as there appears to be other outside factors that affect the upturn in prevalence. 
-  4.  Correlation between multiple diseases against each other, and how income lifestyle affects more than just one group of illnesses (smoking and obesity).
+1.  Negative correlation exists between increasing income and disease
+    rate. This same result has become prevalent through our analysis of
+    Diabetes, depression, arthritis, and obesity. This confirms our
+    hypothesis of a negative relationship model, enforcing that higher
+    income improves quality of health.
+2.  Through a regression model for each disease, we see that Median
+    Household Income is constistent in being statistically significant,
+    and that it accurately explains astounding amounts of variation in
+    disease prevalence. Proving that it can be used as an indicator of
+    what to look for when analyzing prevention.
+3.  Through linear, quadratic, and logarithmic regression we can see
+    that most models turn out to be quadratic or logarithmic. This is
+    interesting, as this means that there different diseases act in
+    different ways. For example, some diseases like obesity have a
+    logarithmic model, representing that as income increases there is a
+    constant decrease in disease prevalence. On the other hand, in cases
+    like depression, the model is quadratic. This means that disease
+    prevalence is decreasing up to a certain point, where the prevalence
+    starts to increase again. This suggests that income can only be used
+    a predictor for so much, as there appears to be other outside
+    factors that affect the upturn in prevalence.
+4.  Correlation between multiple diseases against each other, and how
+    income lifestyle affects more than just one group of illnesses
+    (smoking and obesity).
 
-## Data
+# Data
 
 - US Census Bureau's data set for "Median Household Income in the Past
   12 Months in 2023" \@
@@ -94,7 +125,7 @@ comparing these numbers to CDC estimates from 2025 for health status.
   After all of the data cleaning was done, we saved the new data set
   into a new .csv file, "cleaned_county_data.csv".
 
-## Visualization
+# Visualization
 
 Provide preliminary visualizations in the form of histograms, density
 plots, scatter plots, box-plots, and numerical summaries of the data,
@@ -102,11 +133,13 @@ depending on the type of analysis. What do these visualizations suggest
 about the hypothesis, model or simulation you are aiming to perform? If
 you aim to generate further data visualizations, describe them here.
 
-# Diabetes
+### Diabetes
+
 By utilizing a simple scatter plot and a regression line, we can see
-  that diabetes has a negative relationship with Median Household
-  Income, meaning that as income increases diabetes is less prevalent.
-  This shows an inverse relationship, so Diabetes prevalence is predicted by the inverse of income.
+that diabetes has a negative relationship with Median Household Income,
+meaning that as income increases diabetes is less prevalent. This shows
+an inverse relationship, so Diabetes prevalence is predicted by the
+inverse of income.
 
 ```{r, echo = FALSE}
 new_data <- read.csv("cleaned_county_data.csv")
@@ -125,8 +158,22 @@ ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
   )
 ```
 
-#Depression
-We used a similar method to visualize depression percentages. Diabetes prevalence seems to represent a pure quadratic regression. Although, for higher income values the model is less accurate, due to the quadratic regression. However, with the values that we have we found this to be the best regression. So, given an income is in the same bracket as we have in our data, it can be accurately predicted.
+```{r}
+diabetes_data$aboveavg = ifelse(diabetes_data$Data_Value > 13.64, TRUE, FALSE)
+mean(diabetes_data$Median_Household_Income[diabetes_data$aboveavg ==TRUE], na.rm = TRUE)
+```
+
+Additional data shows the average household income for counties with
+greater prevalence than the average is \$55,030.99.
+
+### Depression
+
+We used a similar method to visualize depression percentages. Diabetes
+prevalence seems to represent a pure quadratic regression. Although, for
+higher income values the model is less accurate, due to the quadratic
+regression. However, with the values that we have we found this to be
+the best regression. So, given an income is in the same bracket as we
+have in our data, it can be accurately predicted.
 
 ```{r, echo=FALSE}
 new_data <- read.csv("cleaned_county_data.csv")
@@ -145,10 +192,22 @@ ggplot(depression_data, aes(x = Median_Household_Income, y = Data_Value)) +
   )
 ```
 
-#Arthritis
-Arhtritis regression is best represented on our income interval as a quadratic. Outside our interval, the prediction becomes less accurate due to quadratic nature. There is a negative relationship with a gradual decrease that seem to start to plateau around 20% prevalence.
-
 ```{r}
+depression_data$aboveavg <- ifelse(depression_data$Data_Value > 22.9, TRUE, FALSE)
+mean(depression_data$Median_Household_Income[depression_data$aboveavg == TRUE], na.rm = TRUE)
+```
+
+Additional data shows the average household income for counties with
+greater prevalence than the average is \$62,380.11.
+
+### Arthritis
+
+Arhtritis regression is best represented on our income interval as a
+quadratic. Outside our interval, the prediction becomes less accurate
+due to quadratic nature. There is a negative relationship with a gradual
+decrease that seem to start to plateau around 20% prevalence.
+
+```{r, echo = FALSE}
 new_data <- read.csv("cleaned_county_data.csv")
 arthritis_data <- new_data %>% 
   filter(MeasureId == "ARTHRITIS")
@@ -165,10 +224,25 @@ ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +
   )
 
 ```
-# Obesity
-Obesity has an interesting relationship compared to all the other graphs. There is still a negative relationship, but multiple things to observe. Firstly, there isn't a steep drop or dramatic decrease but instead a constant decreasing line. Additionally, the decrease doesn't wane off but instead seems to continue to decrease across incomes, with no plateaus observed on our interval.
 
 ```{r}
+arthritis_data$aboveavg <- ifelse (arthritis_data$Data_Value > 29.76, TRUE, FALSE)
+mean(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na.rm = TRUE)
+```
+
+Additional data shows the average household income for counties with
+greater prevalence than the average is \$58,941.43.
+
+### Obesity
+
+Obesity has an interesting relationship compared to all the other
+graphs. There is still a negative relationship, but multiple things to
+observe. Firstly, there isn't a steep drop or dramatic decrease but
+instead a constant decreasing line. Additionally, the decrease doesn't
+wane off but instead seems to continue to decrease across incomes, with
+no plateaus observed on our interval.
+
+```{r, echo = FALSE}
 new_data <- read.csv("cleaned_county_data.csv")
 obesity_data <- new_data %>% 
   filter(MeasureId == "OBESITY")
@@ -185,7 +259,51 @@ geom_point(alpha = 0.3, color = "lightsteelblue4") +
   )
 ```
 
-## Analysis
+```{r}
+obesity_data$aboveavg = ifelse(obesity_data$Data_Value > 37.42, TRUE, FALSE)
+mean(obesity_data$Median_Household_Income[obesity_data$aboveavg ==TRUE], na.rm = TRUE)
+```
+
+Additional data shows the average household income for counties with
+greater prevalence than the average is \$59,431.08.
+
+### Cancer
+
+The regression plot for cancer is the most interesting graph yet. Due to
+the nature of cancer being something that isn't really determined by
+life style (most of the time), the shape is something we haven't seen
+for other graphs. The regression line is best modeled by a polynomial
+inverse regression, with the lowest incomes quickly increasing in
+prevalence until around \$63,000 household income, where it begins to
+steadily decline. One possible explanation for this is differences in
+access to screening and detection.
+
+```{r, echo = FALSE}
+new_data <- read.csv("cleaned_county_data.csv")
+cancer_data <- new_data %>% 
+  filter(MeasureId == "CANCER")
+cancer_data$Median_Household_Income = as.numeric(cancer_data$Median_Household_Income)
+
+ggplot(cancer_data, aes(x = Median_Household_Income, y = Data_Value)) +
+  geom_point(alpha = 0.3, color = "ivory4") +
+  geom_smooth(method = "lm", formula = y ~ x + I(1/x), color = "aquamarine4", se = TRUE) +
+  labs(
+    title = "County Median Household Income vs. Cancer Prevalence",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Cancer Prevalence (%)"
+  )
+```
+
+```{r}
+cancer_data$aboveavg = ifelse(cancer_data$Data_Value > 9.05, TRUE, FALSE)
+mean(cancer_data$Median_Household_Income[cancer_data$aboveavg ==TRUE], na.rm = TRUE)
+```
+
+Additional data shows the average household income for counties with
+greater prevalence than the average is \$65,164.75.
+
+# Analysis
 
 Provide some preliminary plans of what analysis you aim to complete.
 Mention models, tests, procedures, and some ideas of what expected
@@ -207,10 +325,11 @@ outcomes you hope to find
   literature, and analyzing our results we intend on creating some sort
   of answer.
 
-## GitHub Link:
-https://github.com/ahemm005/Stats-107-Final-Project.git
+# GitHub Link:
 
-## Summary of Individual Contribution
+<https://github.com/ahemm005/Stats-107-Final-Project.git>
+
+# Summary of Individual Contribution
 
 **Vanessa**: Added to the 01_DataCleaning.R file: Renamed columns for
 legibility, removed first row of raw data (descriptive text), converted

@@ -1,5 +1,3 @@
-# Run this code in R!
-```{r setup, include=FALSE}
 # ==========================================
 # 03_DepressionAnalysis.R
 # Analysis of Median Household Income vs. Depression Prevalence
@@ -22,17 +20,17 @@ view(depression_data)
 
 summary(depression_data$Data_Value)
 # Data_Value represents the percentage of adults in the counties diagnosed with that disease
-# which is about 24% on average
+# which is about 23% on average
 
 summary(depression_data$Median_Household_Income)
-# Median_Household_income is $64,266 for all counties with depression prevalence which is the
+# Median_Household_income is $66,406 for all counties with depression prevalence which is the
 #same across all health outcomes due to same counties
 
 # Filter for counties with above average prevalence
-depression_data$aboveavg <- ifelse (depression_data$Data_Value > 27.26, TRUE, FALSE)
+depression_data$aboveavg <- ifelse (depression_data$Data_Value > 22.9, TRUE, FALSE)
 mean(depression_data$Median_Household_Income[depression_data$aboveavg == TRUE], na.rm = TRUE)
 # The average household income for households with above average depression prevalence is
-# $58,702.34.
+# $63,380.11.
 
 
 # Standard deviations

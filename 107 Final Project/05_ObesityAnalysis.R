@@ -20,7 +20,7 @@ summary(obesity_data$Median_Household_Income)
 summary(obesity_data$Data_Value)
 # Median_Household_income between $25,425 and $178,707 for all counties
 # Data_Value reprsents the percentage of adults in the county diagnosed with that disease (obesity)
-# Percentage of Diabetes Prevelance range from 19.2% to 53%, with an average of 37.81%
+# Percentage of Diabetes Prevelance range from 16.7% to 52.9%, with an average of 37.42%
 
 # 5. Regression models
 summary(lm(Data_Value ~ Median_Household_Income, data = obesity_data))
@@ -43,9 +43,9 @@ geom_point(alpha = 0.3, color = "lightsteelblue4") +
   )
 
 # 7. Avg household income of above avg prevalence
-obesity_data$aboveavg = ifelse(obesity_data$Data_Value > 37.81, TRUE, FALSE)
+obesity_data$aboveavg = ifelse(obesity_data$Data_Value > 37.42, TRUE, FALSE)
 mean(obesity_data$Median_Household_Income[obesity_data$aboveavg ==TRUE], na.rm = TRUE)
-#mean household income of counties with above avg prevalence is $59468.82
+#mean household income of counties with above avg prevalence is $59,431.08
 
 # Standard deviations
 sd(obesity_data$Median_Household_Income[obesity_data$aboveavg == TRUE], na.rm = TRUE)

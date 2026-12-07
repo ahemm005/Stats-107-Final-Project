@@ -1,5 +1,3 @@
-# Run this code in R!
-```{r setup, include=FALSE}
 # ==========================================
 # 04_ArthritisAnalysis.R
 # Analysis of Median Household Income vs. Arthritis Prevalence
@@ -22,17 +20,17 @@ view(arthritis_data)
 
 summary(arthritis_data$Data_Value)
 # Data_Value represents the percentage of adults in the counties diagnosed with that disease
-# which is about 27% on average
+# which is about 30% on average
 
 summary(arthritis_data$Median_Household_Income)
-# Median_Household_income is $64,266 for all counties with arthritis prevalence which is the same
+# Median_Household_income is $66,406 for all counties with arthritis prevalence which is the same
 # across all health outcomes due to same counties
 
 # Filter for counties with above average prevalence
-arthritis_data$aboveavg <- ifelse (arthritis_data$Data_Value > 27.26, TRUE, FALSE)
+arthritis_data$aboveavg <- ifelse (arthritis_data$Data_Value > 29.76, TRUE, FALSE)
 mean(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na.rm = TRUE)
 # The average household income for households with above average arthritis prevalence is
-# $60,507.18.
+# $58,941.43.
 
 # Standard deviations
 sd(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na.rm = TRUE)

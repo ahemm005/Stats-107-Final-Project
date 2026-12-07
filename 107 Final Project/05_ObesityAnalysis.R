@@ -59,3 +59,30 @@ summary(lm(diabetes_data$Data_Value ~ obesity_data$Data_Value))
 #32% r^2 between eachother WOW
 plot(obesity_data$Data_Value ~ diabetes_data$Data_Value, main = "Obesity v Diabetes prevalence", xlab = "diabetes prevalence (%)", ylab = "obesity prevalence (%)")
 #strong positive correlation
+
+#7. Obesity Per region
+
+obesity_region_summary <- arthritis_data %>%
+  group_by(Region) %>%
+  summarise(
+    number_of_counties = n(),
+    mean_obesity = mean(Data_Value, na.rm = TRUE),
+    median_obesity = median(Data_Value, na.rm = TRUE),
+    mean_income = mean(Median_Household_Income, na.rm = TRUE),
+    median_income = median(Median_Household_Income, na.rm = TRUE)
+  )
+obesity_region_summary
+
+# Highest median obesity prevalence: South (lowest median income)
+# Lowest median obesity prevalence: West (2nd highest median income)
+
+ggplot(obesity_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ log(x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Obesity Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Obesity Prevalence (%)"
+  )

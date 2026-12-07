@@ -646,7 +646,7 @@ Initially edited the report to include data cleaning (renamed variables,
 removed unneeded data) for ease of access. (History \@
 <https://github.com/ahemm005/Stats-107-Final-Project/commit/8d2bf25e9903be5215166167e943f4282743f62f>)
 
-Created depression analysis with code in the report.
+Created 03_DepressionAnalysis and 04_ArthritisAnalysis with code in the report. Added new code to reinterpret summary statistics for only above average prevalence counties to filter. Added comparison analyses.
 
 Proofread and edited finalized report for readability and clarity of
 purpose.

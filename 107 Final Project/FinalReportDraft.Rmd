@@ -47,21 +47,22 @@ if (!require(magrittr)) {
 
 # Introduction:
 
-Through our analysis, our group intends to solve the question : Is there
-statistically sound proof that disease prevalence has correlation with
-median household income? Our hypothesis is that disease prevalence and
-median household income has a negative correlation, and if this turns
-out to be the case, what do the numbers represent? Can we predict this
-prevalence with these numbers, and as a result, can we provide numbers
-that assist with prevention? Our analysis and data could benefit those
-in lower income counties, so they know what they're more prone to and
-further prioritize health. Additionally, this could help politicians or
-those seeking to create better, safer, healthier communities to figure
-out where or how to start. Ultimately, the goal is to provide insight on
-what counties (based on income brackets) could use better, more
-accessible healthcare - or more options of such. Early pattern
-recognition and prevention are the first steps in creating a healthier
-country, where income doesn't determine quality of life.
+This report compares income and health status data to answer the question: Is there
+statistical evidence for a correlation between disease prevalence and
+median household income? Our group hypothesized that a negative correlation exists
+and found this to be supported by our models. We seek to interpret what the results of the
+observations represent. Can we predict disease prevalence using these results, and is there
+significance to begin testing for causality? We believe answering these 
+questions with our analysis of the data could benefit those in lower income 
+counties find information regarding diseases they may be more prone to which may
+be further prioritized. Additionally, we intend for this correlation analysis to 
+help politicians or those seeking to create better, safer, 
+healthier communities via public policy. The information we have compiled and analyzed
+is useful for the goal of providing insight on what counties in the United States could use
+better, more accessible healthcare. Though causal effect has not been experimented on
+in our study, we are hopeful that the information gathered contains findings which beg
+for testing. Early pattern recognition and prevention may be the first steps in creating a
+healthier country where income doesn't determine quality of life if this is the case.
 
 To realize these possible benefits, we are creating correlation maps
 using publicly available data on the incomes of household in the US and

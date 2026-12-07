@@ -52,3 +52,30 @@ mean(cancer_data$Median_Household_Income[cancer_data$aboveavg ==TRUE], na.rm = T
 sd(cancer_data$Median_Household_Income[cancer_data$aboveavg == TRUE], na.rm = TRUE)
 sd(cancer_data$Data_Value, na.rm = TRUE)
 
+#8. Cancer Per region
+
+cancer_region_summary <-cancer_data %>%
+  group_by(Region) %>%
+  summarise(
+    number_of_counties = n(),
+    mean_cancer = mean(Data_Value, na.rm = TRUE),
+    median_cancer = median(Data_Value, na.rm = TRUE),
+    mean_income = mean(Median_Household_Income, na.rm = TRUE),
+    median_income = median(Median_Household_Income, na.rm = TRUE)
+  )
+cancer_region_summary
+
+# Highest median obesity prevalence: Midwest ( 2nd to lowest median income)
+# Lowest median obesity prevalence: South (lowest median income)
+
+ggplot(cancer_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x + I(1/x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Cancer Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Cancer Prevalence (%)"
+  )
+

@@ -113,14 +113,14 @@ depression_region_summary <- depression_data %>%
   group_by(Region) %>%
   summarise(
     number_of_counties = n(),
-    mean_diabetes = mean(Data_Value, na.rm = TRUE),
-    median_diabetes = median(Data_Value, na.rm = TRUE),
+    mean_depression = mean(Data_Value, na.rm = TRUE),
+    median_depression = median(Data_Value, na.rm = TRUE),
     mean_income = mean(Median_Household_Income, na.rm = TRUE),
     median_income = median(Median_Household_Income, na.rm = TRUE)
   )
 depression_region_summary
-# Highest depression prevalence: South (lowest income)
-# Lowest depression prevalence: Northeast (highest income)
+# Highest median depression prevalence: South (lowest median income)
+# Lowest median depression prevalence: Northeast (highest median income)
 
 ggplot(depression_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
   geom_point(alpha = 0.3) +

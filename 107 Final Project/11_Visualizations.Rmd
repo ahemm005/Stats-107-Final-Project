@@ -42,6 +42,21 @@ ggplot(diabetes_data, aes(x = Median_Household_Income, y = Data_Value)) +
   )
 ```
 
+## Diabetes Region Visualization
+
+```{r}
+ggplot(diabetes_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ I(1/x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = " Median Household Income vs. Diabetes Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Diabetes Prevalence (%)"
+  )
+```
+
 ## Depression Visualization
 
 - #1 Since we found our diabetes data to be quadratic, we assumed that our depression data would be quadratic aswell. We made a graph with this assumption in mind. We made a new set comparing Measure Id's of Depression in comparison to median household income. Our observations of quadratic relationship held true, no other regression models needed.
@@ -63,6 +78,20 @@ ggplot(depression_data, aes(x = Median_Household_Income, y = Data_Value)) +
     y = "Depression Prevalence (%)" 
   )
 ```
+## Depression Region Visualization
+
+```{r}
+ggplot(depression_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = " Median Household Income vs. Depression Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Depression Prevalence (%)"
+  )
+```
 
 ## Arthritis Visualization
 ```{r}
@@ -80,6 +109,21 @@ ggplot(arthritis_data, aes(x = Median_Household_Income, y = Data_Value)) +
   )
 ```
 
+## Arthritis Region Visualization
+```{r}
+ggplot(arthritis_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Arthritis Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Arthritis Prevalence (%)"
+  )
+```
+
+
 ## Obesity Visualization
 ```{r}
 new_data <- read.csv("cleaned_county_data.csv")
@@ -95,6 +139,22 @@ geom_point(alpha = 0.3, color = "lightsteelblue4") +
     y = "Obesity Prevalence (%)"
   )
 ```
+
+## Obesity Region Visualization
+
+```{r}
+ggplot(obesity_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ log(x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Obesity Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Obesity Prevalence (%)"
+  )
+```
+
 
 ## Cancer Data
 ```{r}
@@ -113,5 +173,21 @@ ggplot(cancer_data, aes(x = Median_Household_Income, y = Data_Value)) +
     y = "Cancer Prevalence (%)"
   )
 ```
+
+## Cancer Region Visualization
+
+```{r}
+ggplot(cancer_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x + I(1/x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Cancer Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Cancer Prevalence (%)"
+  )
+```
+
 
 We have all the data cleaned, processed, and visualized. Now we can analyze our results and make sense of what they mean. 

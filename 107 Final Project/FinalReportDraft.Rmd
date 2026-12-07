@@ -349,6 +349,17 @@ for the report including the Summary of Individual Contributions
 Contributed to README file describing the raw data sets, and the 00, 01,
 and 02 r files.
 
+Finalizations: 
+
+Fixed errors in the 01_DataCleaning.R including: Missing states due to missing leading 0's for FIPS code in raw data, preventing duplicate data, fixed NA values due to commas in raw data, added the Region column that professor recommended.
+
+Created 4 plots for each region (Northeast, South, West, Midwest) per disease and region summary.
+Added region plots and summary for all 5 disease script files, 02, 03, 04, 05, and 06.
+Included comment on which region had the median highest and median lowest prevelance per disease and their median income.
+
+Added region visualizations to 11_Visualizations.rmd
+
+
 **Alexandra**: Created the 00_requirements.R file: added all necessary
 packages.
 

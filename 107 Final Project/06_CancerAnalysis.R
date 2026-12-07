@@ -65,8 +65,8 @@ cancer_region_summary <-cancer_data %>%
   )
 cancer_region_summary
 
-# Highest median obesity prevalence: Midwest ( 2nd to lowest median income)
-# Lowest median obesity prevalence: South (lowest median income)
+# Highest median cancer prevalence: Midwest ( 2nd to lowest median income)
+# Lowest median cancer prevalence: South (lowest median income)
 
 ggplot(cancer_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
   geom_point(alpha = 0.3) +

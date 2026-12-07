@@ -166,6 +166,24 @@ mean(diabetes_data$Median_Household_Income[diabetes_data$aboveavg ==TRUE], na.rm
 Additional data shows the average household income for counties with
 greater prevalence than the average is \$55,030.99.
 
+## Diabetes Per Region
+
+By splitting the data by region (Midwest, Northeast, South, West), we can see that diabetes prevalence decreases as median household income increases for every region. Lower income regions tend to see higher median diabetes prevalence and the lines start to level off at higher incomes. Based on the summary, the South had the highest percentage of median diabetes prevalence with the lowest median income and the region with the lowest percentage of median diabetes prevalence is the Northeast with the highest median income. 
+
+```{r}
+ggplot(diabetes_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ I(1/x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = " Median Household Income vs. Diabetes Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Diabetes Prevalence (%)"
+  )
+```
+
+
 ### Depression
 
 We used a similar method to visualize depression percentages. Diabetes
@@ -200,6 +218,25 @@ mean(depression_data$Median_Household_Income[depression_data$aboveavg == TRUE], 
 Additional data shows the average household income for counties with
 greater prevalence than the average is \$62,380.11.
 
+## Depression Per Region
+Looking across all four regions, we can see that depression prevalence generally decreases as median household income increases, although the slope and spread differ by each region. Decline is steep in the Northeast and more gradual in the West, while the South and Midwest show a slight downward curve as income increases.
+
+Based on the summary, the South had the highest percentage of median depression prevalence with the lowest median income and the region with the lowest percentage of median depression prevalence is the Northeast with the highest median income. 
+
+```{r}
+ggplot(depression_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = " Median Household Income vs. Depression Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Depression Prevalence (%)"
+  )
+```
+
+
 ### Arthritis
 
 Arhtritis regression is best represented on our income interval as a
@@ -232,6 +269,25 @@ mean(arthritis_data$Median_Household_Income[arthritis_data$aboveavg == TRUE], na
 
 Additional data shows the average household income for counties with
 greater prevalence than the average is \$58,941.43.
+
+## Arthritis Per Region
+Looking across all four regions, we can see that arthritis prevalence drops as median household income increases. Decline occurs at lower incomes and starts to level at higher income levels. Counties located in the South and Midwest show dense clusters and verticsl variation in arthritis prevalence.
+
+Based on the summary, the South had the highest percentage of median arthritis prevalence with the lowest median income and the region with the lowest percentage of median arthritis prevalence is the West with the second highest median income. 
+
+```{r}
+ggplot(arthritis_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ x + I(x^2), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Arthritis Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Arthritis Prevalence (%)"
+  )
+```
+
 
 ### Obesity
 
@@ -266,6 +322,27 @@ mean(obesity_data$Median_Household_Income[obesity_data$aboveavg ==TRUE], na.rm =
 
 Additional data shows the average household income for counties with
 greater prevalence than the average is \$59,431.08.
+
+## Obesity Per Region 
+
+In every region, obesity prevalence decreases as median household income increases. It drops faster at lower incomes then flattens out at higher incomes. We observe that obesity rates tend to look higher in the South and Midwest compared to the Northeast and West. 
+
+Based on the summary, the South had the highest percentage of median obesity prevalence with the lowest median income, and the region with the lowest percentage of median obesity prevalence is the West with the second highest median income. 
+
+
+```{r}
+ggplot(obesity_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula =  y ~ log(x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Obesity Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Obesity Prevalence (%)"
+  )
+```
+
 
 ### Cancer
 
@@ -302,6 +379,26 @@ mean(cancer_data$Median_Household_Income[cancer_data$aboveavg ==TRUE], na.rm = T
 
 Additional data shows the average household income for counties with
 greater prevalence than the average is \$65,164.75.
+
+## Cancer Per Region
+
+Unlike the other diseases, cancer prevalence shows flatter and slightly curved pattern across all regions. In the Midwest and South, the curve rises in lower-income counties and peaks near middle incomes, then gradually decreases at higher incomes. Meanwhile the Northeast and West show more a steady decline.
+
+Based on the summary, the Midwest had the highest percentage of median cancer prevalence with the 2nd lowest median income, and the region with the lowest percentage of median cancer prevalence is the South with the lowest median income.
+
+```{r}
+ggplot(cancer_data, aes( x = Median_Household_Income, y = Data_Value, color = Region)) + 
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x + I(1/x), color = "darkred", se = TRUE) +
+  facet_wrap(~ Region) +
+  labs(
+    title = "Median Household Income vs. Cancer Prevalence by Census Region",
+    subtitle = "CDC PLACES & US Census ACS Data",
+    x = "Median Household Income ($)",
+    y = "Cancer Prevalence (%)"
+  )
+```
+
 
 # Analysis
 

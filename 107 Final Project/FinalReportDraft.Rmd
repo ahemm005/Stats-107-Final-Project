@@ -421,6 +421,17 @@ outcomes you hope to find
   between different income brackets? By comparing data, reading
   literature, and analyzing our results we intend on creating some sort
   of answer.
+  
+## Conclusions:
+
+Overall, our analysis supports the idea that county-level median household income is related to disease prevalence across the United States. Higher income is generally connected to lower prevalence of diseases such as diabetes, depression, arthritis, obesity, and cancer. Each disease follows a different pattern, and shows that income and health does not always have a linear relationship.
+
+One of our most interesting findings is that the South region had the least prevalence of cancer with 8.5% prevalence, despite the South region having the lowest median household income. This result is a stark difference from the results observed in the other four diseases where the South was the region with the highest prevalence for diabetes, depression, arthritis, and obesity. This result emphasizes that income alone does not completely determine the prevalence of certain diseases. Factors such as age distribution, healthcare access, education, and living environments, likely play a major role in the patterns we see for each region. 
+
+In the future, we would be interested in incorporating the age distribution, healthcare access, education, and living environment factors into a multivariable regression to see how much of the variation these factors explain. For example, conditions like arthritis are often diagnosed in people over 50 years old, so counties or regions with a higher population of older residents may have higher arthritis rates due to age. Adding age data could show how much of this pattern comes from age versus income. 
+
+Our project shows that median household income is closely related to disease prevalence across counties in the United States. However, factors such as age and access to healthcare across counties mean that income is not the only key indicator of disease prevalence. Our findings offer a starting point for spotting health disparities and identifying which counties/regions may benefit from health resources. 
+
 
 # GitHub Link:
 
@@ -455,6 +466,8 @@ Added region plots and summary for all 5 disease script files, 02, 03, 04, 05, a
 Included comment on which region had the median highest and median lowest prevelance per disease and their median income.
 
 Added region visualizations to 11_Visualizations.rmd
+
+Contributed to conclusion and added description of the regional visuals to final report
 
 
 **Alexandra**: Created the 00_requirements.R file: added all necessary

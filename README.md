@@ -85,11 +85,32 @@ R FILES:
 - merge them to one data frame, including necessary columns 
 - create a new .csv file cleaned_county_data which is the merged and cleaned data set
 
+# ALL Analysis files include:
+-   Loading cleaned county dataset and filters rows to isolate the specific disease records.
+-   Calculates min, max, means, medians, and sd for median household income and  prevalence %
+-   Generated a scatterplot that compares Median Household Income to Prevalence %
+-   Summarizes Region data and Creates 4 plots for each region of the specific disease
+
 # 02_DiabetesAnalysis.R
--   Loads cleaned county dataset and filters rows to isolate diabetes records.
--   Calculates min, max, means, medians, and sd for median household income and diabetes prevelance
+-   Inverse regression model
+
+# 03_DepressionAnalysis.R
 -   Quadratic regression model
--   Generated a scatterplot that compares Median Household Income to Diabetes Prevelance %
+
+# 04_ArthritisAnalysis.R
+-   Quadratic regression model 
+
+# 05_ObesityAnalysis.R
+-   Lin-log regression model
+
+# 06_CancerAnalysis.R
+-   Polynomial inverse regression model
+
+#10_Cleaning$Processing.Rmd
+-   Shows how we cleaned and processed the raw data
+
+#11_Visualizations.Rmd
+-   Shows our visualizations for each diseases
 
 # FinalReportDraft
 - Our final report including the necessary outline and individual contributions 

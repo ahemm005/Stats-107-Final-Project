@@ -19,8 +19,8 @@ if (!require(tidyverse)) {
   library(tidyverse)            
 }
 if (!require(magrittr)) {       
-  install.packages("dplr") 
-  library(dplr)          
+  install.packages("dplyr") 
+  library(dplyr)          
 }
 if (!require(magrittr)) {       
   install.packages("ggplot2") 
